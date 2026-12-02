@@ -188,20 +188,20 @@ or a cache, encrypted at rest, and tie them to your own user accounts.
 
 Elements carry `data-testid` attributes for automated tests:
 
-| `data-testid`        | When                                                                |
-| -------------------- | ------------------------------------------------------------------- |
-| `connect-button`     | Not connected.                                                      |
-| `granted-scope`      | One per granted wallet scope, with `data-scope="samples:read"` etc. |
-| `sample-row`         | One per sample: label, original filename, processed date.           |
-| `samples-empty`      | Connected, no samples.                                              |
-| `auth-error`         | Consent denied, or another error on the way back.                   |
-| `reconnect-required` | The refresh failed (the user disconnected the app in the wallet).   |
-| `disconnect-button`  | Connected.                                                          |
-| `wallet-error`       | A tool call failed. `data-code` is the wallet's error code.         |
-| `renew-plan`         | Billing code: the link to the wallet's account page.                |
-| `reconnect-scope`    | `missing_scope`: connect again, with `data-scope` the needed scope. |
-| `retry`              | A retryable code: try again.                                        |
-| `error-ref`          | Any other code: the error reference.                                |
+| `data-testid`        | When                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| `connect-button`     | Not connected.                                                                         |
+| `granted-scope`      | One per granted wallet scope, with `data-scope="samples:read"` etc.                    |
+| `sample-row`         | One per sample: label, original filename, processed date (or `Processing` / `Failed`). |
+| `samples-empty`      | Connected, no samples.                                                                 |
+| `auth-error`         | Consent denied, or another error on the way back.                                      |
+| `reconnect-required` | The refresh failed (the user disconnected the app in the wallet).                      |
+| `disconnect-button`  | Connected.                                                                             |
+| `wallet-error`       | A tool call failed. `data-code` is the wallet's error code.                            |
+| `renew-plan`         | Billing code: the link to the wallet's account page.                                   |
+| `reconnect-scope`    | `missing_scope`: connect again, with `data-scope` the needed scope.                    |
+| `retry`              | A retryable code: try again.                                                           |
+| `error-ref`          | Any other code: the error reference.                                                   |
 
 `GET /healthz` answers `200 ok`.
 

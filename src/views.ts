@@ -89,7 +89,7 @@ function connected(view: Extract<HomeView, { kind: "connected" }>): string {
           (s) => `<tr data-testid="sample-row">
             <td>${esc(s.label)}</td>
             <td class="filename">${esc(s.source_filename)}</td>
-            <td>${processed(s.processed_at)}</td>
+            <td>${processed(s)}</td>
           </tr>`,
         )
         .join("")}</tbody>
@@ -176,11 +176,13 @@ function layout(body: string): string {
 </html>`;
 }
 
-// The wallet lists a sample as soon as its file is uploaded, with
-// processed_at null until processing finishes.
-function processed(iso: string | null): string {
-  if (!iso) return "Processing";
-  return `<time datetime="${esc(iso)}">${esc(formatDate(iso))}</time>`;
+// The wallet lists a sample as soon as its file is uploaded: processed_at is
+// null until processing finishes, and readiness says how far it has got. The
+// vendored contract does not have readiness yet, hence the optional field.
+function processed(sample: Sample & { readiness?: string }): string {
+  if (sample.readiness === "failed") return "Failed";
+  if (!sample.processed_at) return "Processing";
+  return `<time datetime="${esc(sample.processed_at)}">${esc(formatDate(sample.processed_at))}</time>`;
 }
 
 function formatDate(iso: string): string {
