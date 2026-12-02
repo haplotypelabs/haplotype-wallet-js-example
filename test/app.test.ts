@@ -80,6 +80,17 @@ describe("app", () => {
     expect(wallet.mcpTokens.every((t) => t === wallet.issued[0])).toBe(true);
   });
 
+  it("shows a sample that is still processing", async () => {
+    // processed_at is null until processing finishes. The vendored contract
+    // types it as a string until its next update.
+    wallet.samples = [sample(1), { ...sample(2), processed_at: null as unknown as string }];
+    const html = await connect();
+
+    expect(html.match(/data-testid="sample-row"/g)).toHaveLength(2);
+    expect(html).toContain("Oct 1, 2026");
+    expect(html).toContain("Processing");
+  });
+
   it("never sends tokens to the browser", async () => {
     const html = await connect();
     for (const secret of [wallet.issued[0], "refresh-1"]) {

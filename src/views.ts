@@ -89,7 +89,7 @@ function connected(view: Extract<HomeView, { kind: "connected" }>): string {
           (s) => `<tr data-testid="sample-row">
             <td>${esc(s.label)}</td>
             <td class="filename">${esc(s.source_filename)}</td>
-            <td><time datetime="${esc(s.processed_at)}">${esc(formatDate(s.processed_at))}</time></td>
+            <td>${processed(s.processed_at)}</td>
           </tr>`,
         )
         .join("")}</tbody>
@@ -174,6 +174,13 @@ function layout(body: string): string {
   </footer>
 </body>
 </html>`;
+}
+
+// The wallet lists a sample as soon as its file is uploaded, with
+// processed_at null until processing finishes.
+function processed(iso: string | null): string {
+  if (!iso) return "Processing";
+  return `<time datetime="${esc(iso)}">${esc(formatDate(iso))}</time>`;
 }
 
 function formatDate(iso: string): string {
