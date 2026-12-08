@@ -5,6 +5,7 @@ import { createApp } from "../src/app.ts";
 import type { Config } from "../src/config.ts";
 import { SessionStore } from "../src/sessions.ts";
 import { config, FakeWallet, sample } from "./fake-wallet.ts";
+import type { Sample } from "../src/contract.ts";
 
 let wallet: FakeWallet;
 let sessions: SessionStore;
@@ -78,6 +79,22 @@ describe("app", () => {
     expect(html).toContain("Oct 1, 2026");
     expect(html).toContain('data-testid="disconnect-button"');
     expect(wallet.mcpTokens.every((t) => t === wallet.issued[0])).toBe(true);
+  });
+
+  it("shows samples that are still processing or failed", async () => {
+    // processed_at is null until processing finishes. The vendored contract
+    // types it as a string and lacks readiness until its next update.
+    const unfinished = (n: number, readiness: string) =>
+      ({ ...sample(n), processed_at: null, readiness }) as unknown as Sample;
+    wallet.samples = [sample(1), unfinished(2, "uploaded"), unfinished(3, "failed")];
+    const html = await connect();
+
+    const rows = html.match(/<tr data-testid="sample-row">[\s\S]*?<\/tr>/g) ?? [];
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toContain("Oct 1, 2026");
+    expect(rows[1]).toContain("Processing");
+    expect(rows[2]).toContain("Failed");
+    expect(rows[2]).not.toContain("Processing");
   });
 
   it("never sends tokens to the browser", async () => {
