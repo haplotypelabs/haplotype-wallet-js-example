@@ -82,10 +82,12 @@ describe("app", () => {
   });
 
   it("shows samples that are still processing or failed", async () => {
-    // processed_at is null until processing finishes. The vendored contract
-    // types it as a string and lacks readiness until its next update.
-    const unfinished = (n: number, readiness: string) =>
-      ({ ...sample(n), processed_at: null, readiness }) as unknown as Sample;
+    // processed_at is null until processing finishes.
+    const unfinished = (n: number, readiness: Sample["readiness"]): Sample => ({
+      ...sample(n),
+      processed_at: null,
+      readiness,
+    });
     wallet.samples = [sample(1), unfinished(2, "uploaded"), unfinished(3, "failed")];
     const html = await connect();
 

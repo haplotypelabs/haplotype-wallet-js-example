@@ -19,7 +19,7 @@ const CONTRACT_FILE = "contract/connect-contract.json";
 const OUTPUT_FILE = "src/contract.ts";
 
 /** Contract shapes this generator understands. */
-const SUPPORTED_CONTRACT_VERSIONS = [1];
+const SUPPORTED_CONTRACT_VERSIONS = [1, 2];
 
 /**
  * MCP tools this app calls. `types` names subschemas of the tool's

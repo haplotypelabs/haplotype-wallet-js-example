@@ -177,9 +177,8 @@ function layout(body: string): string {
 }
 
 // The wallet lists a sample as soon as its file is uploaded: processed_at is
-// null until processing finishes, and readiness says how far it has got. The
-// vendored contract does not have readiness yet, hence the optional field.
-function processed(sample: Sample & { readiness?: string }): string {
+// null until processing finishes, and readiness says how far it has got.
+function processed(sample: Sample): string {
   if (sample.readiness === "failed") return "Failed";
   if (!sample.processed_at) return "Processing";
   return `<time datetime="${esc(sample.processed_at)}">${esc(formatDate(sample.processed_at))}</time>`;
