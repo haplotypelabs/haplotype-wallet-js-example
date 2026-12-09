@@ -129,6 +129,7 @@ export const sample = (n: number): Sample => ({
   file_size: 1024,
   processed_at: "2026-10-01T12:00:00Z",
   provenance: null,
+  readiness: "processed",
 });
 
 function json(status: number, body: unknown): Response {
