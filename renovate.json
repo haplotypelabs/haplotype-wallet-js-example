@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>haplotypelabs/haplohub:renovate-org"],
+  "packageRules": [
+    {
+      "description": "json-schema-to-typescript generates src/contract.ts, which update-contract.yml owns. A new version can change that output, so it moves on purpose, in its own PR, followed by pnpm contract:generate.",
+      "matchDepNames": ["json-schema-to-typescript"],
+      "groupName": null,
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
